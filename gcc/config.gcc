@@ -782,7 +782,7 @@ case ${target} in
   # Do NOT claim gnu ld/gas yet:
   gas=no
   gnu_ld=no
-  # Header dir inside sysroot for gcc to use (потом уточним):
+  # Header dir inside sysroot for gcc to use:
   native_system_header_dir=/include
   # Make minimal assumptions:
   default_use_cxa_atexit=no
@@ -1796,6 +1796,7 @@ x86_64-*-linux* | x86_64-*-kfreebsd*-gnu)
 x86_64-*-plan9*)
 	tm_file="${tm_file} i386/unix.h i386/att.h dbxelf.h elfos.h i386/x86-64.h plan9.h"
 	tmake_file="${tmake_file} i386/t-i386"
+	native_system_header_dir=/sys/include
 	;;
 i[34567]86-pc-msdosdjgpp*)
 	xm_file=i386/xm-djgpp.h
