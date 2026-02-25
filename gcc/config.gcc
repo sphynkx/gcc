@@ -1781,6 +1781,12 @@ x86_64-*-linux* | x86_64-*-kfreebsd*-gnu)
 	done
 	TM_MULTILIB_CONFIG=`echo $TM_MULTILIB_CONFIG | sed 's/^,//'`
 	;;
+x86_64-*-plan9*)
+ 	tm_file="${tm_file} i386/unix.h i386/att.h dbxelf.h elfos.h i386/x86-64.h plan9.h"
+	tm_defines="${tm_defines} TARGET_PLAN9=1"
+	# tmake_file="${tmake_file} i386/t-i386"
+ 	native_system_header_dir=/sys/include
+	;;
 i[34567]86-pc-msdosdjgpp*)
 	xm_file=i386/xm-djgpp.h
 	tm_file="dbxcoff.h ${tm_file} i386/unix.h i386/bsd.h i386/gas.h i386/djgpp.h i386/djgpp-stdint.h"

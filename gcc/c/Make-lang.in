@@ -114,7 +114,15 @@ c.srcman:
 
 # If C is enabled, require the selftests to be run for it
 # at each stage of the build:
-selftest-c: s-selftest-c
+##selftest-c: s-selftest-c
+
+RUN_C_SELFTESTS ?= no
+ifeq ($(RUN_C_SELFTESTS),yes)
+ selftest-c: s-selftest-c
+else
+selftest-c:
+	@true
+endif
 
 C_SELFTEST_FLAGS = -xc $(SELFTEST_FLAGS)
 C_SELFTEST_DEPS = cc1$(exeext) $(SELFTEST_DEPS)

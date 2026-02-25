@@ -2439,6 +2439,12 @@ public:
     : rtl_opt_pass(pass_data_insert_vzeroupper, ctxt)
   {}
 
+  opt_pass *clone () override
+  {
+    return new pass_insert_vzeroupper (m_ctxt);
+  }
+
+
   /* opt_pass methods: */
   virtual bool gate (function *)
     {
@@ -2487,7 +2493,7 @@ public:
       return convert_scalars_to_vector ();
     }
 
-  opt_pass *clone ()
+  opt_pass *clone () override
     {
       return new pass_stv (m_ctxt);
     }
@@ -2671,6 +2677,12 @@ public:
   pass_insert_endbranch (gcc::context *ctxt)
     : rtl_opt_pass (pass_data_insert_endbranch, ctxt)
   {}
+
+  opt_pass *clone () override
+  {
+    return new pass_insert_endbranch (m_ctxt);
+  }
+
 
   /* opt_pass methods: */
   virtual bool gate (function *)
@@ -2889,12 +2901,20 @@ public:
   /* opt_pass methods: */
   virtual bool gate (function *)
     {
+#ifdef TARGET_PLAN9
+      return false;
+#endif
       return (TARGET_AVX
 	      && TARGET_SSE_PARTIAL_REG_DEPENDENCY
 	      && TARGET_SSE_MATH
 	      && optimize
 	      && optimize_function_for_speed_p (cfun));
     }
+
+  opt_pass *clone () override
+  {
+    return new pass_remove_partial_avx_dependency (m_ctxt);
+  }
 
   virtual unsigned int execute (function *)
     {
